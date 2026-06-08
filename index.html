@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MALMÖ 040 - INFORME ESTRATÉGICO DE ESCUCHA INTERNA</title>
+<style>
+:root {
+  --bg:#f4efe8; --paper:#fffaf2; --ink:#151515; --muted:#6b6258; --line:#ded2c4;
+  --red:#d94232; --blue:#253e59; --green:#3e6f55; --yellow:#b97926; --rose:#8a3a46;
+  --shadow: 0 18px 50px rgba(30,20,10,.12); --radius: 22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.hero{min-height:78vh;background:radial-gradient(circle at 85% 20%, rgba(217,66,50,.18), transparent 24%), linear-gradient(135deg,#131313 0%,#24211f 55%,#49312c 100%);color:#fff;padding:42px clamp(22px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero:after{content:"040";position:absolute;right:-4vw;bottom:-11vw;font-weight:900;font-size:31vw;letter-spacing:-.08em;color:rgba(255,255,255,.055);line-height:.8}
+.label{font-family:"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#f2b2a9;font-size:13px}
+h1{font-size:clamp(46px,8vw,118px);line-height:.88;letter-spacing:-.07em;margin:24px 0 18px;max-width:980px}
+.subtitle{font-size:clamp(18px,2vw,28px);color:#f4e8dc;max-width:850px}
+.hero-bottom{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;z-index:1}
+.meta-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);border-radius:18px;padding:18px;max-width:760px;color:#f3e9df}
+.top-strip{display:flex;gap:10px;flex-wrap:wrap;max-width:650px}
+.top-chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);padding:10px 12px;border-radius:999px;font-size:14px}
+.top-chip span{font-family:"Courier New",monospace;color:#f6b1a7;margin-right:8px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:28px;padding:28px clamp(18px,4vw,60px) 80px}
+.sidebar{position:sticky;top:18px;height:calc(100vh - 36px);align-self:start;background:rgba(255,250,242,.86);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);overflow:auto}
+.sidebar h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+.sidebar a{display:block;padding:9px 10px;border-radius:10px;color:#342f2a;font-size:14px}
+.sidebar a:hover{background:#efe3d5;color:#000}
+.content{max-width:1180px;margin:0 auto;width:100%}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4vw,48px);margin-bottom:28px}
+.panel.wide{background:transparent;border:0;box-shadow:none;padding:0}
+.section-kicker,.eyebrow{font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-size:12px;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,64px);letter-spacing:-.055em;line-height:.95;margin:8px 0 20px}
+h3{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em;line-height:1;margin:24px 0 12px}
+h4{font-size:20px;margin:0 0 6px;letter-spacing:-.03em}
+p{margin:0 0 13px;color:#2f2b27}
+.lead{font-size:20px;color:#51483f;max-width:820px}
+.clean-list{padding-left:0;list-style:none;margin:14px 0 0;display:grid;gap:10px}
+.clean-list li{position:relative;padding:12px 14px 12px 42px;background:#fbf3e9;border:1px solid #eadccf;border-radius:14px}
+.clean-list li:before{content:"";position:absolute;left:16px;top:20px;width:9px;height:9px;border-radius:99px;background:var(--red)}
+.ranking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:24px}
+.rank-card{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:18px;transition:.16s transform,.16s box-shadow}
+.rank-card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.09)}
+.rank-num{font-family:"Courier New",monospace;font-weight:900;font-size:24px;color:#fff;background:#1d1b1a;border-radius:14px;display:flex;align-items:center;justify-content:center;height:54px}
+.rank-card:nth-child(-n+5) .rank-num{background:var(--red)}
+.rank-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rank-meta span{font-size:12px;background:#f2e7dc;border:1px solid #e5d7c8;border-radius:999px;padding:3px 7px;color:#5b5249}
+.rank-card p{font-size:13px;color:var(--muted);margin:0}
+.song-list{display:grid;gap:22px}
+.song-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,36px)}
+.song-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+.song-head h3{margin:6px 0 0}
+.song-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.score{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#171717;color:#fff;border-radius:50%;font-weight:900;font-size:20px}
+.badge{border-radius:999px;padding:8px 11px;color:#fff;font-size:13px;font-weight:800}
+.badge.single{background:var(--red)}.badge.reabrir{background:var(--yellow)}.badge.guardar{background:var(--blue)}.badge.descartar{background:#555}.badge.disco{background:var(--green)}
+.song-body{columns:2 430px;column-gap:38px}
+.song-body p{break-inside:avoid;margin:0 0 14px;background:#fff8ef;border-left:4px solid #ead7c5;padding:12px 13px;border-radius:0 12px 12px 0}
+.song-body p.data-line{font-family:"Courier New",monospace;font-size:13px;background:#1e1c1a;color:#f7eee3;border-left-color:var(--red)}
+.song-body p.data-line strong{color:#f8b2a8}
+.song-body p.recommendation{background:#fff1ec;border-left-color:var(--red);font-weight:650}
+.song-body strong{color:#1a1714}
+.panel h3 + p{margin-top:0}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width: 900px){.layout{grid-template-columns:1fr;padding:18px}.sidebar{position:relative;height:auto;top:auto;display:block}.hero{min-height:640px}.song-head{flex-direction:column}.score{width:50px;height:50px}}
+@media print{body{background:#fff}.hero{min-height:auto;color:#111;background:#fff;border-bottom:2px solid #111}.sidebar{display:none}.layout{display:block;padding:0}.panel,.song-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div>
+    <div class="label">Consultoría creativa · A&R · Dirección artística</div>
+    <h1>MALMÖ 040 - INFORME ESTRATÉGICO DE ESCUCHA INTERNA</h1>
+    <div class="subtitle">Lectura creativa, A&amp;R y dirección artística para próximas grabaciones</div>
+  </div>
+  <div class="hero-bottom">
+    <div class="meta-card">Fuentes analizadas: 7 documentos de escucha interna: Peks, Santi, Joanet, Gonzo, Victor, Esteve Lombarte y Carlos. Cada documento valora 25 canciones con nota, contexto y anotaciones cualitativas. Este informe pondera nota, calidad del argumento, nivel de consenso, fricción creativa e implicación estratégica, no solo votos. Criterio central: una canción no sube solo por gustar; sube si ayuda a definir una etapa. Y una canción que divide no baja automáticamente: baja si la división viene de falta de personalidad, cliché o déjà vu; puede subir si la división revela riesgo, carácter o una vía nueva.</div>
+    <div class="top-strip"><div class="top-chip"><span>01</span>Joderse la cabeza</div><div class="top-chip"><span>02</span>Hay algo más que no sé de mí</div><div class="top-chip"><span>03</span>Italiani</div><div class="top-chip"><span>04</span>Entre la duda y el desastre</div></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><h2>Índice</h2><a href="#1-resumen-ejecutivo">1. Resumen ejecutivo</a><a href="#2-ranking-de-canciones-segun-percepcion-global">2. Ranking de canciones según percepción global</a><a href="#3-analisis-cancion-por-cancion">3. Análisis canción por canción</a><a href="#4-consensos-claros">4. Consensos claros</a><a href="#5-discrepancias-importantes">5. Discrepancias importantes</a><a href="#6-oportunidades-creativas">6. Oportunidades creativas</a><a href="#7-riesgos-detectados">7. Riesgos detectados</a><a href="#8-mapa-de-identidad-de-malmo-040-segun-las-opiniones">8. Mapa de identidad de Malmö 040 según las opiniones</a><a href="#9-camino-recomendado-para-las-proximas-grabaciones">9. Camino recomendado para las próximas grabaciones</a><a href="#10-decisiones-concretas">10. Decisiones concretas</a><a href="#11-conclusion-final">11. Conclusión final</a><a href="#siguiente-paso-recomendado">Siguiente paso recomendado</a><a href="#fuentes-analizadas">Fuentes analizadas</a><a href="#top">↑ Volver arriba</a></aside>
+  <main class="content">
+<section class="panel" id="1-resumen-ejecutivo">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>1. Resumen ejecutivo</h2>
+  <p class=""><strong>Los documentos revelan una tensión muy clara:</strong> Malmö 040 tiene canciones bonitas y bien escritas, pero el siguiente paso no debería ser hacer “buenas canciones” sin más. La prioridad es encontrar canciones con personalidad reconocible, energía de banda y una emoción menos obvia. El mayor riesgo no es fallar; es sonar correcto, continuista o intercambiable.</p>
+<ul class="clean-list">
+<li>Mayor consenso positivo real: Joderse la cabeza, Italiani, Entre la duda y el desastre, Las cosas importantes y Hay algo más que no sé de mí. La sombra del viento también tiene defensores muy fuertes, pero divide más.</li>
+<li>Canciones que más dividen: Beso ganador, El apartamento, Voy a estar contigo, La gran ciudad, Loco x ti, Noche en el barro y La sombra del viento. No todas dividen por lo mismo: Noche en el barro divide por estar verde pero tener identidad; Beso ganador divide por sonar a fórmula anterior.</li>
+<li>Fortalezas de Malmö que aparecen: melodía emocional, estribillos cantables, sentimiento de amistad/pertenencia, nostalgia luminosa, capacidad de himno y conexión desde lo cotidiano.</li>
+<li>Señales de futuro: más banda, más frescura, menos solemnidad, menos Leiva/Marlon/CEFSS, letras más concretas, producción menos adulta y más física.</li>
+<li>Dirección prometedora: un EP/disco que combine canciones de personalidad y energía -Joderse la cabeza, Noche en el barro-, canciones emocionales renovadas -Hay algo más..., El peso... si se actualiza-, y canciones singulares de identidad local o narrativa -Italiani, Aniversari bien reescrita-.</li>
+</ul>
+</section>
+<section class="panel" id="2-ranking-de-canciones-segun-percepcion-global">
+  <div class="section-kicker">Ranking ponderado</div>
+  <h2>2. Ranking de canciones según percepción global</h2>
+  <p class="">Ranking ponderado por nota media, consenso, número de marcas como single y calidad de los argumentos. No es una suma matemática pura: se premia la personalidad y se penaliza la canción correcta pero genérica.</p>
+  <div class="ranking-grid">
+      <a class="rank-card rank-1" href="#song-joderse-la-cabeza">
+        <div class="rank-num">01</div>
+        <div>
+          <h4>Joderse la cabeza</h4>
+          <div class="rank-meta">
+            <span>Nota 8.14.</span>
+            <span>Consenso medio</span>
+            <span>4 single marks</span>
+          </div>
+          <p>Single EP o focus track</p>
+        </div>
+      </a>
+      <a class="rank-card rank-2" href="#song-hay-algo-mas-que-no-se-de-mi">
+        <div class="rank-num">02</div>
+        <div>
+          <h4>Hay algo más que no sé de mí</h4>
+          <div class="rank-meta">
+            <span>Nota 7.93.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Reabrir como canción importante de disco</p>
+        </div>
+      </a>
+      <a class="rank-card rank-3" href="#song-italiani">
+        <div class="rank-num">03</div>
+        <div>
+          <h4>Italiani</h4>
+          <div class="rank-meta">
+            <span>Nota 7.84.</span>
+            <span>Consenso alto</span>
+            <span>3 single marks</span>
+          </div>
+          <p>Trabajar letra desde cero con una tesis clara</p>
+        </div>
+      </a>
+      <a class="rank-card rank-4" href="#song-entre-la-duda-y-el-desastre">
+        <div class="rank-num">04</div>
+        <div>
+          <h4>Entre la duda y el desastre</h4>
+          <div class="rank-meta">
+            <span>Nota 7.83.</span>
+            <span>Consenso alto</span>
+            <span>4 single marks</span>
+          </div>
+          <p>Candidata a single, pero solo si se reescribe con más personalidad y una producc</p>
+        </div>
+      </a>
+      <a class="rank-card rank-5" href="#song-las-cosas-importantes">
+        <div class="rank-num">05</div>
+        <div>
+          <h4>Las cosas importantes</h4>
+          <div class="rank-meta">
+            <span>Nota 7.79.</span>
+            <span>Consenso medio</span>
+            <span>3 single marks</span>
+          </div>
+          <p>No single principal</p>
+        </div>
+      </a>
+      <a class="rank-card rank-6" href="#song-la-sombra-del-viento">
+        <div class="rank-num">06</div>
+        <div>
+          <h4>La sombra del viento</h4>
+          <div class="rank-meta">
+            <span>Nota 7.64.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>4 single marks</span>
+          </div>
+          <p>Reabrir</p>
+        </div>
+      </a>
+      <a class="rank-card rank-7" href="#song-aniversari">
+        <div class="rank-num">07</div>
+        <div>
+          <h4>Aniversari</h4>
+          <div class="rank-meta">
+            <span>Nota 7.50.</span>
+            <span>Consenso alto</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Guardar para proyecto Barcelona/tema especial</p>
+        </div>
+      </a>
+      <a class="rank-card rank-8" href="#song-noche-en-el-barro">
+        <div class="rank-num">08</div>
+        <div>
+          <h4>Noche en el barro</h4>
+          <div class="rank-meta">
+            <span>Nota 7.43.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Trabajar en local</p>
+        </div>
+      </a>
+      <a class="rank-card rank-9" href="#song-el-peso-de-lo-vivido">
+        <div class="rank-num">09</div>
+        <div>
+          <h4>El peso de lo vivido</h4>
+          <div class="rank-meta">
+            <span>Nota 7.40.</span>
+            <span>Consenso medio</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Regrabar solo si se encuentra un billo más alto y una producción moderna; no sin</p>
+        </div>
+      </a>
+      <a class="rank-card rank-10" href="#song-perdido">
+        <div class="rank-num">10</div>
+        <div>
+          <h4>Perdido</h4>
+          <div class="rank-meta">
+            <span>Nota 7.36.</span>
+            <span>Consenso medio</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Guardar para disco largo o colaboración</p>
+        </div>
+      </a>
+      <a class="rank-card rank-11" href="#song-el-momento-perfecto">
+        <div class="rank-num">11</div>
+        <div>
+          <h4>El momento perfecto</h4>
+          <div class="rank-meta">
+            <span>Nota 7.33.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Reabrir, no descartar</p>
+        </div>
+      </a>
+      <a class="rank-card rank-12" href="#song-platero-y-yo">
+        <div class="rank-num">12</div>
+        <div>
+          <h4>Platero y yo</h4>
+          <div class="rank-meta">
+            <span>Nota 7.29.</span>
+            <span>Consenso medio</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Guardar para futuro/disco</p>
+        </div>
+      </a>
+      <a class="rank-card rank-13" href="#song-comerme-al-mundo">
+        <div class="rank-num">13</div>
+        <div>
+          <h4>Comerme al mundo</h4>
+          <div class="rank-meta">
+            <span>Nota 6.86.</span>
+            <span>Consenso medio</span>
+            <span>1 single marks</span>
+          </div>
+          <p>Extraer concepto/estrofa y fusionar con una escritura más despreocupada</p>
+        </div>
+      </a>
+      <a class="rank-card rank-14" href="#song-el-apartamento">
+        <div class="rank-num">14</div>
+        <div>
+          <h4>El apartamento</h4>
+          <div class="rank-meta">
+            <span>Nota 6.86.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>2 single marks</span>
+          </div>
+          <p>Guardar y reabrir más adelante</p>
+        </div>
+      </a>
+      <a class="rank-card rank-15" href="#song-beso-ganador">
+        <div class="rank-num">15</div>
+        <div>
+          <h4>Beso ganador</h4>
+          <div class="rank-meta">
+            <span>Nota 6.79.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>1 single marks</span>
+          </div>
+          <p>No single</p>
+        </div>
+      </a>
+      <a class="rank-card rank-16" href="#song-nunca-dudes-de-que-estoy-aqui">
+        <div class="rank-num">16</div>
+        <div>
+          <h4>Nunca dudes de que estoy aquí</h4>
+          <div class="rank-meta">
+            <span>Nota 6.76.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Rescatar estrofa/letra</p>
+        </div>
+      </a>
+      <a class="rank-card rank-17" href="#song-voy-a-estar-contigo">
+        <div class="rank-num">17</div>
+        <div>
+          <h4>Voy a estar contigo</h4>
+          <div class="rank-meta">
+            <span>Nota 6.64.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>2 single marks</span>
+          </div>
+          <p>No grabar tal cual</p>
+        </div>
+      </a>
+      <a class="rank-card rank-18" href="#song-bona-nit">
+        <div class="rank-num">18</div>
+        <div>
+          <h4>Bona nit</h4>
+          <div class="rank-meta">
+            <span>Nota 6.57.</span>
+            <span>Consenso medio</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Guardar</p>
+        </div>
+      </a>
+      <a class="rank-card rank-19" href="#song-txuleta-de-barrio">
+        <div class="rank-num">19</div>
+        <div>
+          <h4>Txuleta de barrio</h4>
+          <div class="rank-meta">
+            <span>Nota 6.54.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>0 single marks</span>
+          </div>
+          <p>No prioridad</p>
+        </div>
+      </a>
+      <a class="rank-card rank-20" href="#song-stranger-things">
+        <div class="rank-num">20</div>
+        <div>
+          <h4>Stranger Things</h4>
+          <div class="rank-meta">
+            <span>Nota 6.50.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>1 single marks</span>
+          </div>
+          <p>Guardar fuera de EP</p>
+        </div>
+      </a>
+      <a class="rank-card rank-21" href="#song-la-gran-ciudad">
+        <div class="rank-num">21</div>
+        <div>
+          <h4>La gran ciudad</h4>
+          <div class="rank-meta">
+            <span>Nota 6.36.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>1 single marks</span>
+          </div>
+          <p>No priorizar</p>
+        </div>
+      </a>
+      <a class="rank-card rank-22" href="#song-loco-x-ti">
+        <div class="rank-num">22</div>
+        <div>
+          <h4>Loco x ti</h4>
+          <div class="rank-meta">
+            <span>Nota 6.36.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Descartar para EP</p>
+        </div>
+      </a>
+      <a class="rank-card rank-23" href="#song-caracol">
+        <div class="rank-num">23</div>
+        <div>
+          <h4>Caracol</h4>
+          <div class="rank-meta">
+            <span>Nota 6.21.</span>
+            <span>Consenso medio</span>
+            <span>0 single marks</span>
+          </div>
+          <p>Descartar como canción</p>
+        </div>
+      </a>
+      <a class="rank-card rank-24" href="#song-cuenta-conmigo">
+        <div class="rank-num">24</div>
+        <div>
+          <h4>Cuenta conmigo</h4>
+          <div class="rank-meta">
+            <span>Nota 6.21.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>1 single marks</span>
+          </div>
+          <p>Guardar</p>
+        </div>
+      </a>
+      <a class="rank-card rank-25" href="#song-los-mas-ilusos">
+        <div class="rank-num">25</div>
+        <div>
+          <h4>Los más ilusos</h4>
+          <div class="rank-meta">
+            <span>Nota 6.14.</span>
+            <span>Consenso bajo / dividido</span>
+            <span>0 single marks</span>
+          </div>
+          <p>No grabar</p>
+        </div>
+      </a></div>
+</section>
+<section class="panel wide" id="3-analisis-cancion-por-cancion">
+  <div class="section-kicker">Ficha estratégica</div>
+  <h2>3. Análisis canción por canción</h2>
+  <p class="lead">Análisis de cada maqueta ordenado por potencial global, no por nota pura.</p>
+  <div class="song-list">
+    <article class="song-card" id="song-joderse-la-cabeza">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #01</div>
+          <h3>Joderse la cabeza</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">8.14.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> La candidatura más sólida del paquete: no es perfecta, pero concentra energía, personalidad, frescura y una dirección clara para el EP.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 8.14, consenso medio, rango 7.0-10.0, 4 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Santi la marca como favorita absoluta por ser canalla, macarra, fresca, festiva, ágil y dinámica. Esteve la ve como el tema que faltaba para el EP, con personalidad y power. Peks y Carlos también la empujan fuerte.</p><p class=""><strong>Comentarios negativos o dudas:</strong> La letra necesita afinarse: aparece el riesgo de frase tonta o de sonar demasiado Carolina Durante. También falta acabar de encontrar un estribillo más propio y más Malmö.</p><p class=""><strong>Opiniones contradictorias:</strong> La división no está en si tiene potencial, sino en cuánto trabajo necesita y si el código Carolina Durante es referencia útil o peligro de imitación.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía y energía por encima de la media; estructura con agilidad; producción debe ser más banda, más sucia y más frontal, no domesticada.</p><p class=""><strong>Potencial comercial:</strong> Alto si el estribillo queda memorable y no se pasa de indie autoconsciente.. Potencial artístico: Alto: abre una puerta más chula, desenfadada y menos solemne.. Potencial en directo: Muy alto: puede dar aire al repertorio y romper bloques emocionales..</p><p class=""><strong>Riesgos:</strong> Convertirse en pastiche de Carolina Durante o quedarse en maqueta simpática sin billo definitivo.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Single EP o focus track. Reescribir letras débiles, reforzar estribillo, grabarla con guitarras vivas, batería protagonista y actitud de banda.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-hay-algo-mas-que-no-se-de-mi">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #02</div>
+          <h3>Hay algo más que no sé de mí</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.93.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tema muy bien valorado, con personalidad y emoción, aunque menos consensuado como single inmediato.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.93, consenso bajo / dividido, rango 6.0-10.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos reacciona de forma muy fuerte, destacando estrofa y estribillo. Santi ve un estribillo top; Gonzo dice que tiene algo y mucha personalidad; Joanet la percibe como balada preciosa.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Esteve queda frío y Victor la ve buen tema pero no necesariamente foco. Hay alguna duda de letra y de encaje dentro del EP.</p><p class=""><strong>Opiniones contradictorias:</strong> Para Carlos es claramente de las mejores; para otros es más canción de disco/futuro. Esa diferencia indica valor emocional real, pero falta consenso estratégico.</p><p class=""><strong>Elementos musicales destacados:</strong> Buena melodía, tono distinto, emoción menos obvia. Puede ser una balada con identidad si se evita el cliché.</p><p class=""><strong>Potencial comercial:</strong> Medio-alto, más por conexión emocional que por impacto inmediato.. Potencial artístico: Alto: aporta profundidad y diferencia.. Potencial en directo: Medio-alto si se construye un clímax potente..</p><p class=""><strong>Riesgos:</strong> Quedarse demasiado bonita pero sin filo, o caer en balada genérica.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Reabrir como canción importante de disco. No forzar single salvo que la producción encuentre un ángulo diferencial.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-italiani">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #03</div>
+          <h3>Italiani</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.84.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Una de las oportunidades más claras: fresca, original y con un detalle melódico diferencial, pero necesita definir de qué habla.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.84, consenso alto, rango 7.0-8.9, 3 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks la ve como alto tema; Joanet destaca originalidad y potencial; Gonzo resalta la melodía y la parte “italiani”; Carlos dice que la parte italiana puede ser la melodía más bonita creada por la banda.</p><p class=""><strong>Comentarios negativos o dudas:</strong> La letra está poco definida. Santi no queda impactado. Carlos alerta de que puede sonar demasiado Iñigo y costar encontrar Malmö.</p><p class=""><strong>Opiniones contradictorias:</strong> No divide por calidad, divide por identidad: todos ven algo, pero no todos ven todavía la canción terminada.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía fuerte, parte italiana memorable, frescura. Producción debe encontrar Barcelona/Malmö y no caer en cantautor-pop ajeno.</p><p class=""><strong>Potencial comercial:</strong> Alto si se concreta el concepto y se evita sonar a otro artista.. Potencial artístico: Alto por singularidad.. Potencial en directo: Medio-alto; puede convertirse en momento especial si el público canta la parte italiana..</p><p class=""><strong>Riesgos:</strong> Que el concepto se quede anecdótico o que la colaboración absorba la identidad.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Trabajar letra desde cero con una tesis clara. Candidata a single fuera/EP si se “malmifica” de verdad.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-entre-la-duda-y-el-desastre">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #04</div>
+          <h3>Entre la duda y el desastre</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.83.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tema muy consistente, con buen promedio, poco rechazo y clara lectura de single, aunque necesita escapar del riesgo adulto/convencional.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.83, consenso alto, rango 7.0-9.0, 4 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Santi la llama temón por melodía y estribillo. Peks ve muchos elementos Malmö. Joanet destaca melos originales y tono esperanzador. Gonzo la imagina sonando en todos lados.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Letra a revisar, especialmente frases genéricas tipo “volver a empezar”. Peks advierte de no sonar “pollavieja”. Carlos ha perdido entusiasmo tras escucharla mucho.</p><p class=""><strong>Opiniones contradictorias:</strong> Gonzo no la ama personalmente pero reconoce hit; eso es importante: hay señal comercial más allá del gusto interno.</p><p class=""><strong>Elementos musicales destacados:</strong> Billo fuerte, melodía original, emoción esperanzadora. Producción debe ser moderna, no rock adulto clásico.</p><p class=""><strong>Potencial comercial:</strong> Alto.. Potencial artístico: Medio-alto si se concreta la letra y se actualiza el sonido.. Potencial en directo: Alto, especialmente si el estribillo abre..</p><p class=""><strong>Riesgos:</strong> Quedar como buena canción correcta, no como canción necesaria.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Candidata a single, pero solo si se reescribe con más personalidad y una producción menos solemne.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-las-cosas-importantes">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #05</div>
+          <h3>Las cosas importantes</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.79.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Muy buena canción, probablemente eficaz, pero con alerta fuerte de falta de personalidad.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.79, consenso medio, rango 6.5-9.0, 3 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks, Santi y Joanet la valoran altísimo. Joanet destaca puente y billo; Santi la ve temón con fuerza; varios mencionan buena letra/melodía.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor y Carlos señalan el problema central: buena canción que podría sacar mucha gente. Esteve no la ve clara en EP ni disco salvo colaboración.</p><p class=""><strong>Opiniones contradictorias:</strong> Alta valoración musical contra duda identitaria. Es la típica canción que puede funcionar pero no definir etapa.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía sólida, letra buena, puente potente; falta arreglos más Malmö y una producción menos estándar.</p><p class=""><strong>Potencial comercial:</strong> Medio-alto, quizá alto con colaboración.. Potencial artístico: Medio si no se transforma.. Potencial en directo: Medio-alto..</p><p class=""><strong>Riesgos:</strong> Ser correcta, bonita y pegadiza, pero anónima.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No single principal. Reabrir con ensayo de banda y arreglos de identidad; valorar colaboración indie si no encuentra personalidad propia.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-la-sombra-del-viento">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #06</div>
+          <h3>La sombra del viento</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.64.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción potente pero muy divisiva. Para algunos es hit/Barcelona/Malmö; para otros es genérica, cursi o “flow misa”.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.64, consenso bajo / dividido, rango 6.0-10.0, 4 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos la ama y la identifica con un rollo Barcelona/Stay Homas; Peks la ve golazo con buena instrumental; Gonzo dice que tiene algo y billo mágico.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor no la ve para Malmö. Esteve la considera relleno y cursi. Joanet detecta letras vacías/repetidas y un billo que se cae.</p><p class=""><strong>Opiniones contradictorias:</strong> Aquí la división importa: hay emoción real en algunos y rechazo estético en otros. Puede ser grande si se concreta; puede ser cursi si se deja igual.</p><p class=""><strong>Elementos musicales destacados:</strong> Concepto fuerte, estribillo con magia para algunos, pero letra demasiado general y algunas repeticiones de recursos.</p><p class=""><strong>Potencial comercial:</strong> Medio-alto si se limpia el texto.. Potencial artístico: Medio-alto si se vuelve más concreta y menos solemne.. Potencial en directo: Alto si el billo funciona..</p><p class=""><strong>Riesgos:</strong> Cursilería, solemnidad, déjà vu lírico.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Reabrir. Mantener concepto, rehacer parte de letra y producción. No decidir por nota: decidir por si la nueva versión emociona a los escépticos.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-aniversari">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #07</div>
+          <h3>Aniversari</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.50.</span>
+          <span class="badge guardar">Guardar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Buena oportunidad de identidad local/catalán, más estratégica que single inmediato.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.50, consenso alto, rango 6.0-8.5, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks ve interesante hacer un tema en catalán. Gonzo y Carlos la ven bonita; Victor la conecta con una posible narrativa Barcelona 92; Esteve ve el guiño a Barcelona.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Santi queda frío. Esteve advierte que el título “Aniversari” es demasiado genérico/prohibido para un tema en catalán. Joanet pide más visualidad.</p><p class=""><strong>Opiniones contradictorias:</strong> La canción gusta como gesto y textura, pero no todos la ven necesaria ahora.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía bonita, potencial íntimo, catalán como herramienta narrativa. Necesita imágenes concretas, no postal genérica.</p><p class=""><strong>Potencial comercial:</strong> Medio; puede ser muy fuerte en Barcelona/Catalunya.. Potencial artístico: Alto como pieza de identidad.. Potencial en directo: Medio, alto en Barcelona..</p><p class=""><strong>Riesgos:</strong> Token catalán sin concepto, título genérico.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar para proyecto Barcelona/tema especial. Cambiar título y escribir desde escenas concretas.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-noche-en-el-barro">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #08</div>
+          <h3>Noche en el barro</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.43.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Una de las apuestas más interesantes por personalidad, aunque todavía verde y divisiva.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.43, consenso bajo / dividido, rango 6.0-10.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos la valora con 10: guarra, Airbag, original, con personalidad y ganas de repetir. Victor la ve como relleno EP top, rockera y con estructura no clásica. Esteve la ve muy dentro del mood del EP.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Joanet alerta de melodía demasiado parecida a un recurso ya usado y letra forzada. Santi dice que apenas hay un fraseo y un gancho. Gonzo pide verla en ensayo.</p><p class=""><strong>Opiniones contradictorias:</strong> Quienes buscan identidad y riesgo la aman; quienes miran canción terminada ven falta de desarrollo. Esa división es buena: hay materia viva.</p><p class=""><strong>Elementos musicales destacados:</strong> Flow, rock, suciedad, estructura menos clásica, posibilidad de sonido banda.</p><p class=""><strong>Potencial comercial:</strong> Medio, quizá alto si se afila gancho.. Potencial artístico: Alto para abrir nueva paleta.. Potencial en directo: Muy alto si se hace más guarra y física..</p><p class=""><strong>Riesgos:</strong> Quedarse en vibe sin canción; repetir patrón melódico de X ti X mí/otros recursos.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Trabajar en local. Prioridad de producción: batería/guitarras. Reescribir letra hacia algo menos forzado y ampliar desarrollo melódico.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-el-peso-de-lo-vivido">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #09</div>
+          <h3>El peso de lo vivido</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.40.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tema emocional con valor, pero con dudas sobre billo, producción y riesgo de sonar a etapa anterior.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.40, consenso medio, rango 6.0-9.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks la ve como dardo al corazón; Carlos dice que transmite mucho y es muy Malmö de siempre; Gonzo la llama himno.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor y Esteve quedan templados. Joanet dice que el billo se cae. Santi no hace click. Peks advierte evitar pollaviejismo.</p><p class=""><strong>Opiniones contradictorias:</strong> Los que conectan con el ADN emocional la ven fuerte; otros detectan falta de impacto actual.</p><p class=""><strong>Elementos musicales destacados:</strong> Letra emocional, verso/pre prometedores, posible himno; producción crítica.</p><p class=""><strong>Potencial comercial:</strong> Medio-alto para fans.. Potencial artístico: Medio si no se renueva.. Potencial en directo: Alto si se convierte en himno..</p><p class=""><strong>Riesgos:</strong> Sonar a Malmö antiguo sin evolución.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Regrabar solo si se encuentra un billo más alto y una producción moderna; no single principal.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-perdido">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #10</div>
+          <h3>Perdido</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.36.</span>
+          <span class="badge guardar">Guardar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción de disco útil y agradable, pero nadie la defiende como foco.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.36, consenso medio, rango 6.0-9.0, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Victor la ve muy buen relleno de disco, completa y agradable. Santi la ve tranquila y buena; Carlos propone incluso colaboración con Conociendo Rusia.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Gonzo la ve pesada y poco imaginada; Esteve la deja en barbecho; Peks no la tiene entre favoritas.</p><p class=""><strong>Opiniones contradictorias:</strong> Funciona como canción de catálogo, no como declaración.</p><p class=""><strong>Elementos musicales destacados:</strong> Letra apreciada, tono tranquilo, posible color latino/Jarabe/Conociendo Rusia.</p><p class=""><strong>Potencial comercial:</strong> Medio-bajo como single.. Potencial artístico: Medio.. Potencial en directo: Medio-bajo salvo arreglo especial..</p><p class=""><strong>Riesgos:</strong> Agradable pero irrelevante.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar para disco largo o colaboración. No gastar bala de EP.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-el-momento-perfecto">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #11</div>
+          <h3>El momento perfecto</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.33.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tiene gancho y personalidad para varios, pero genera cringe/indefinición en otros.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.33, consenso bajo / dividido, rango 6.0-9.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Victor y Peks empujan fuerte por estribillo y encaje EP. Gonzo ve frescura, gancho y personalidad.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Joanet lo asocia a Besmaya y le da cringe. Esteve no sabe qué hacer con ella. Carlos tampoco la siente aún.</p><p class=""><strong>Opiniones contradictorias:</strong> Hay una tensión clara: para unos es dirección EP; para otros está demasiado cerca de un universo ajeno.</p><p class=""><strong>Elementos musicales destacados:</strong> Estribillo fuerte, punto sexy/fresco, potencial cachy. Estrofas generan dudas.</p><p class=""><strong>Potencial comercial:</strong> Medio-alto si se separa del referente Besmaya.. Potencial artístico: Medio.. Potencial en directo: Medio-alto..</p><p class=""><strong>Riesgos:</strong> Sonar prestado o de tendencia.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Reabrir, no descartar. Mantener estribillo, rehacer estrofa y alejar producción de Besmaya.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-platero-y-yo">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #12</div>
+          <h3>Platero y yo</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">7.29.</span>
+          <span class="badge guardar">Guardar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Buena canción, bonita, pero fuera del foco actual.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 7.29, consenso medio, rango 6.0-8.5, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks, Joanet, Victor y Carlos la valoran como tema bonito/de disco. Santi dice que está increíble aunque no single.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Gonzo la asocia demasiado a HKN; Joanet la ve muy Leiva/Diazepam; Esteve solo destaca melodía.</p><p class=""><strong>Opiniones contradictorias:</strong> Gusta, pero casi nadie la ve como single ni EP prioritario.</p><p class=""><strong>Elementos musicales destacados:</strong> Balada bonita, melodía sólida, letra sensible.</p><p class=""><strong>Potencial comercial:</strong> Medio-bajo.. Potencial artístico: Medio si se logra despegar de Leiva.. Potencial en directo: Medio, posible momento íntimo..</p><p class=""><strong>Riesgos:</strong> Leivismo demasiado evidente.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar para futuro/disco. No meter en este EP salvo que falte una balada y se reescriba identidad.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-comerme-al-mundo">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #13</div>
+          <h3>Comerme al mundo</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.86.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Idea con potencial pero todavía no canción resuelta.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.86, consenso medio, rango 6.0-9.0, 1 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Santi la ve con muchísimo potencial, fuerza, energía y punto indie. Joanet conecta con el concepto “soy un desastre pero quiero comerme el mundo”. Gonzo y Victor destacan estrofa.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Peks no la siente; Esteve cree que esa energía culmina mejor en Joderse la cabeza; Carlos la ve muy Morat.</p><p class=""><strong>Opiniones contradictorias:</strong> Hay una muy buena idea de fondo, pero el paquete actual no convence.</p><p class=""><strong>Elementos musicales destacados:</strong> Estrofa fuerte, concepto aprovechable, energía. Falta billo y tono menos intenso.</p><p class=""><strong>Potencial comercial:</strong> Medio si se reconstruye.. Potencial artístico: Medio.. Potencial en directo: Medio..</p><p class=""><strong>Riesgos:</strong> Moratismo, intensidad obvia, quedarse a medio camino.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Extraer concepto/estrofa y fusionar con una escritura más despreocupada. No grabar tal cual.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-el-apartamento">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #14</div>
+          <h3>El apartamento</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.86.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Muy divisiva: Carlos la ama, pero varios no la ven para Malmö.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.86, consenso bajo / dividido, rango 5.0-10.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos la puntúa 10; Santi y Peks la ven muy guay/futura; Joanet rescata el rollo.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor no la ve para Malmö, Gonzo la asocia a HKN y Esteve la deja ok. Letra del billo mejorable.</p><p class=""><strong>Opiniones contradictorias:</strong> El entusiasmo de Carlos indica que hay una emoción interna real, pero la falta de consenso sugiere que aún no comunica identidad común.</p><p class=""><strong>Elementos musicales destacados:</strong> Estribillo coreable, rollo interesante, pero ADN confuso.</p><p class=""><strong>Potencial comercial:</strong> Medio.. Potencial artístico: Medio si se redefine.. Potencial en directo: Medio..</p><p class=""><strong>Riesgos:</strong> Tema querido por uno/dos miembros pero débil como decisión de banda.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar y reabrir más adelante. No EP ahora.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-beso-ganador">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #15</div>
+          <h3>Beso ganador</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.79.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción muy polarizada. Para Carlos es de las favoritas; para otros es genérica, Leiva o versión menor de Por Ti Por Mí.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.79, consenso bajo / dividido, rango 5.0-10.0, 1 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos la siente preciosa, con mucha transmisión y letra increíble. Peks destaca letra y melodía, aunque continuista.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor la llama versión mala de Por Ti Por Mí. Joanet ve frases cringe/leivismo. Gonzo no conecta. Santi la ve genérica.</p><p class=""><strong>Opiniones contradictorias:</strong> La división es peligrosa: no parece personalidad nueva, sino sensibilidad anterior que solo engancha a parte del grupo.</p><p class=""><strong>Elementos musicales destacados:</strong> Billo aprovechable, letra con barras, emoción romántica.</p><p class=""><strong>Potencial comercial:</strong> Medio para fans, bajo como single nuevo.. Potencial artístico: Bajo-medio si no se transforma.. Potencial en directo: Medio..</p><p class=""><strong>Riesgos:</strong> Repetir fórmula anterior y sonar derivativo.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No single. Reescribir profundamente o guardar. Subir BPM si se intenta rescatar.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-nunca-dudes-de-que-estoy-aqui">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #16</div>
+          <h3>Nunca dudes de que estoy aquí</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.76.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Hay material bonito, pero no suficiente personalidad todavía.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.76, consenso bajo / dividido, rango 5.0-8.8, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks ama estrofa y letra; Joanet ve un indie bonito; Carlos rescata estrofa.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Santi y Victor la sienten muy CEFSS/escuchada; Esteve la ve cursi y sin garra; Gonzo no tiraría por esa línea ahora.</p><p class=""><strong>Opiniones contradictorias:</strong> La estrofa gusta, pero el pre/billo no sostienen la canción.</p><p class=""><strong>Elementos musicales destacados:</strong> Estrofa fuerte, letra bonita, posible grito emocional. Estribillo flojo.</p><p class=""><strong>Potencial comercial:</strong> Medio-bajo.. Potencial artístico: Medio si se reescribe.. Potencial en directo: Medio..</p><p class=""><strong>Riesgos:</strong> Cursi, anterior disco, falta de garra.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Rescatar estrofa/letra. Rehacer pre y billo desde cero.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-voy-a-estar-contigo">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #17</div>
+          <h3>Voy a estar contigo</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.64.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> División extrema: Joanet la ve single claro, Esteve no la quiere y Victor/Santi la conectan con etapas pasadas.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.64, consenso bajo / dividido, rango 4.0-9.0, 2 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Joanet destaca verso/pre, letra despreocupada y billo original. Carlos ve potencial en el pre con uuuu. Gonzo ve gancho coreable.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Santi la llama CEFSS 2.0 y demasiado intensa; Victor siente que viene de algo pasado; Esteve no conecta.</p><p class=""><strong>Opiniones contradictorias:</strong> Puede haber una canción si se desplaza hacia lo despreocupado, pero ahora arrastra códigos viejos.</p><p class=""><strong>Elementos musicales destacados:</strong> Prebillo con uuuu, gancho coreable, letra potencialmente ligera.</p><p class=""><strong>Potencial comercial:</strong> Medio si se actualiza.. Potencial artístico: Medio-bajo tal como está.. Potencial en directo: Medio-alto si el coro funciona..</p><p class=""><strong>Riesgos:</strong> Ser “otra vez lo mismo”.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No grabar tal cual. Mantener pre/uuu y rehacer tono general.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-bona-nit">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #18</div>
+          <h3>Bona nit</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.57.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tema con partes bonitas y mensaje claro, pero sin candidatura fuerte.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.57, consenso medio, rango 5.0-8.0, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Gonzo dice que transmite mucho. Carlos y Peks rescatan el estribillo. Joanet valora que el mensaje se entiende: ser feliz con poco.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor no conecta, Santi ve el billo chapurreado, Esteve no flipa. Título demasiado genérico si se piensa en catalán.</p><p class=""><strong>Opiniones contradictorias:</strong> Puede gustar a cierta gente fuera del núcleo, pero internamente no hay fuerza suficiente.</p><p class=""><strong>Elementos musicales destacados:</strong> Mensaje claro, estribillo bonito para algunos, estrofas débiles.</p><p class=""><strong>Potencial comercial:</strong> Medio-bajo.. Potencial artístico: Medio si se trabaja el catalán con imágenes.. Potencial en directo: Bajo-medio..</p><p class=""><strong>Riesgos:</strong> Tema bonito sin necesidad.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar. Si se retoma, cambiar título y rehacer billo.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-txuleta-de-barrio">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #19</div>
+          <h3>Txuleta de barrio</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.54.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Concepto problemático: algunos ven gracia/letra; otros lo perciben cringe o forzado.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.54, consenso bajo / dividido, rango 5.0-8.8, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks la conecta con Nunca dudes; Carlos dice que mola mucho la letra; Esteve ve concepto y melodía.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Joanet rechaza “txuleta” salvo ironía clara; Victor responde con desconcierto; Santi la ve demasiado Leiva; Gonzo demasiado Marlon.</p><p class=""><strong>Opiniones contradictorias:</strong> Puede funcionar solo si se abraza la ironía y se cambia el enfoque. Si va en serio, no pasa.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía aprovechable, concepto con posible personaje, ritmo demasiado pausado.</p><p class=""><strong>Potencial comercial:</strong> Bajo-medio.. Potencial artístico: Medio si se convierte en ironía real.. Potencial en directo: Medio si se acelera..</p><p class=""><strong>Riesgos:</strong> Cringe, Marlon/Leiva, impostura.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No prioridad. Reabrir solo como tema irónico y más vivo.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-stranger-things">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #20</div>
+          <h3>Stranger Things</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.50.</span>
+          <span class="badge reabrir">Reabrir</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción querida por algunos pero demasiado oscura/vieja para el EP.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.50, consenso bajo / dividido, rango 5.0-9.0, 1 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos la ama; Peks también, aunque la ve dark. Gonzo rescata el estribillo.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Joanet no entiende el mensaje y la ve Leiva con calzador; Victor no se convence; Esteve la resume como muy Leiva.</p><p class=""><strong>Opiniones contradictorias:</strong> Buena para un color oscuro futuro, no para definir el presente.</p><p class=""><strong>Elementos musicales destacados:</strong> Estribillo chulo, mood dark, armonía discutida.</p><p class=""><strong>Potencial comercial:</strong> Bajo-medio.. Potencial artístico: Medio si se hace más propio.. Potencial en directo: Medio-bajo..</p><p class=""><strong>Riesgos:</strong> Vieja, demasiado Leiva, mensaje opaco.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar fuera de EP. Reescribir mensaje si se retoma.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-la-gran-ciudad">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #21</div>
+          <h3>La gran ciudad</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.36.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Muy defendida por Peks, pero el resto no ve una señal suficiente.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.36, consenso bajo / dividido, rango 4.0-9.0, 1 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks la ve con potencial y posible colaboración; Joanet cree que puede quedar bonita; algunos rescatan melodía de estribillo.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Santi, Victor, Esteve y Carlos no conectan. Esteve la ve muy verde.</p><p class=""><strong>Opiniones contradictorias:</strong> Una opinión alta contra mayoría templada/baja. No hay consenso estratégico.</p><p class=""><strong>Elementos musicales destacados:</strong> Melodía agradable, posible tema urbano/ciudad.</p><p class=""><strong>Potencial comercial:</strong> Bajo-medio salvo colaboración.. Potencial artístico: Medio-bajo.. Potencial en directo: Bajo-medio..</p><p class=""><strong>Riesgos:</strong> Canción correcta que no dice nada especial.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No priorizar. Guardar idea si se desarrolla narrativa Barcelona/ciudad.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-loco-x-ti">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #22</div>
+          <h3>Loco x ti</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.36.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción menor para el proyecto actual.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.36, consenso bajo / dividido, rango 4.0-9.0, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Carlos y Peks conectan con partes, especialmente estrofa/melodía.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor no conecta nada; Gonzo no la imagina malmificada; Esteve la deja ok; Santi la ve sin más.</p><p class=""><strong>Opiniones contradictorias:</strong> El gusto de algunos no compensa la falta de identidad.</p><p class=""><strong>Elementos musicales destacados:</strong> Estrofa bonita, puente problemático, balada que podría necesitar más movimiento.</p><p class=""><strong>Potencial comercial:</strong> Bajo-medio.. Potencial artístico: Bajo-medio.. Potencial en directo: Bajo..</p><p class=""><strong>Riesgos:</strong> Relleno blando.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Descartar para EP. Solo rescatar fragmentos melódicos.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-caracol">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #23</div>
+          <h3>Caracol</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.21.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Idea simpática pero sin recorrido claro.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.21, consenso medio, rango 5.0-7.0, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Victor y Gonzo rescatan estrofa/melodía; Carlos dice que le mola cambiando melodía.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Joanet rechaza decir “soy un caracol”; Esteve no se fascina; Santi no detecta nada diferencial; Peks no cree que tenga recorrido.</p><p class=""><strong>Opiniones contradictorias:</strong> Hay pequeñas piezas aprovechables, no una canción.</p><p class=""><strong>Elementos musicales destacados:</strong> Estrofa/melodía con algo, concepto débil.</p><p class=""><strong>Potencial comercial:</strong> Bajo.. Potencial artístico: Bajo-medio.. Potencial en directo: Bajo..</p><p class=""><strong>Riesgos:</strong> Concepto infantil o demasiado raro sin recompensa.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Descartar como canción. Guardar una línea/melodía si sirve.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-cuenta-conmigo">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #24</div>
+          <h3>Cuenta conmigo</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.21.</span>
+          <span class="badge single">Single / foco</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Canción bonita, pero con problema serio de déjà vu y etapa anterior.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.21, consenso bajo / dividido, rango 3.0-8.0, 1 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Joanet la ve visual, clara y bonita. Carlos y Gonzo conectan con rollo Stay Homas/swing; Peks la aprecia.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Victor la puntúa muy baja por falta de personalidad; Santi la ve muy CEFSS; Gonzo duda de sacar swing después de X ti X mí.</p><p class=""><strong>Opiniones contradictorias:</strong> Gusta a quien valora ternura/visualidad, pero estratégicamente suena pasado.</p><p class=""><strong>Elementos musicales destacados:</strong> Visual, bonita, swing, melodías agradables.</p><p class=""><strong>Potencial comercial:</strong> Bajo-medio ahora.. Potencial artístico: Medio-bajo.. Potencial en directo: Medio si entra como rareza..</p><p class=""><strong>Riesgos:</strong> Autocopia y nostalgia sin evolución.</p><p class="recommendation"><strong>Recomendación concreta:</strong> Guardar. No EP, no single.</p></div>
+      </div>
+    </article>
+    <article class="song-card" id="song-los-mas-ilusos">
+      <div class="song-head">
+        <div>
+          <div class="eyebrow">Ranking #25</div>
+          <h3>Los más ilusos</h3>
+        </div>
+        <div class="song-badges">
+          <span class="score">6.14.</span>
+          <span class="badge descartar">Descartar</span>
+        </div>
+      </div>
+      <div class="song-grid">
+        <div class="song-body"><p class=""><strong>Percepción general:</strong> Tema débil en su forma actual.</p><p class="data-line"><strong>Datos de percepción:</strong> nota media 6.14, consenso bajo / dividido, rango 4.0-8.0, 0 marcas como single.</p><p class=""><strong>Comentarios positivos más relevantes:</strong> Peks lo ve triste pero guay; Gonzo cree que podría funcionar con enfoque más chuleta, desenfadado y vacilón.</p><p class=""><strong>Comentarios negativos o dudas:</strong> Esteve lo ve muy genérico; Victor y Santi no conectan; Joanet lo ve relleno.</p><p class=""><strong>Opiniones contradictorias:</strong> La única vía es cambiar totalmente el mood.</p><p class=""><strong>Elementos musicales destacados:</strong> Mood depre, posible giro hacia actitud.</p><p class=""><strong>Potencial comercial:</strong> Bajo.. Potencial artístico: Bajo-medio.. Potencial en directo: Bajo..</p><p class=""><strong>Riesgos:</strong> Relleno sin memorabilidad.</p><p class="recommendation"><strong>Recomendación concreta:</strong> No grabar. Si se rescata, rehacer enfoque desde cero.</p></div>
+      </div>
+    </article></div>
+</section>
+<section class="panel" id="4-consensos-claros">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>4. Consensos claros</h2>
+  <h3 id="consensos-positivos">Consensos positivos</h3>
+<ul class="clean-list">
+<li>Joderse la cabeza es la canción que mejor combina señal de nota, argumento y función: aporta frescura, actitud, power y un hueco que el EP parece necesitar.</li>
+<li>Italiani tiene un detalle diferencial muy valioso, especialmente la parte italiana, pero su letra/concepto debe definirse antes de grabar.</li>
+<li>Entre la duda y el desastre se percibe como canción potencialmente grande y funcional, con melodía/estribillo fuertes.</li>
+<li>Hay algo más que no sé de mí es una oportunidad emocional seria, aunque no necesariamente el single más inmediato.</li>
+<li>Las cosas importantes es reconocida como buena canción por muchos, incluso por quienes no la ven como single.</li>
+</ul>
+<h3 id="consensos-negativos">Consensos negativos</h3>
+<ul class="clean-list">
+<li>Varias canciones arrastran códigos de etapas anteriores: CEFSS, LCVS, Por Ti Por Mí o sensibilidad Leiva/Marlon.</li>
+<li>Hay miedo repetido a sonar demasiado adulto, clásico o &#x27;pollavieja&#x27;.</li>
+<li>Demasiadas canciones dependen de ser bonitas, pero no de tener una idea artística diferencial.</li>
+<li>En varias maquetas el problema no es la melodía sino la tesis de la letra: se entiende poco, se queda genérica o no concreta imágenes.</li>
+</ul>
+<h3 id="consensos-sobre-sonido-produccion">Consensos sobre sonido/producción</h3>
+<ul class="clean-list">
+<li>Cuando aparece la idea de hacerlas más banda, orgánicas, guarras, Airbag, Strokes o de ensayo, la dirección gana fuerza.</li>
+<li>La producción debe evitar el rock adulto pulido. Mejor riesgo controlado que corrección elegante.</li>
+<li>Los arreglos deben servir para &#x27;malmificar&#x27;: que la canción no pueda ser de cualquiera.</li>
+</ul>
+<h3 id="consensos-sobre-letras-e-identidad">Consensos sobre letras e identidad</h3>
+<ul class="clean-list">
+<li>Las letras deben ser más visuales, menos generales y menos dependientes de frases heredadas tipo &#x27;volver a empezar&#x27;, &#x27;siempre voy a estar&#x27; o recursos ya usados.</li>
+<li>Malmö funciona mejor cuando mezcla emoción real con pertenencia, juventud, amistad, ciudad, pérdida y euforia; peor cuando entra en romanticismo genérico o solemnidad.</li>
+</ul>
+</section>
+<section class="panel" id="5-discrepancias-importantes">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>5. Discrepancias importantes</h2>
+  <h3 id="noche-en-el-barro">Noche en el barro</h3>
+<p class=""><strong>Posiciones:</strong> Carlos/Victor/Esteve la ven como vía de personalidad y EP; Joanet/Santi/Gonzo piden más desarrollo.</p>
+<p class=""><strong>Qué significa:</strong> División buena. Hay carácter, pero falta canción terminada.</p>
+<p class=""><strong>Decisión recomendada:</strong> Trabajar en local y decidir después de una versión banda.</p>
+<h3 id="la-sombra-del-viento">La sombra del viento</h3>
+<p class=""><strong>Posiciones:</strong> Carlos/Peks/Gonzo oyen hit emocional; Victor/Esteve/Joanet detectan cursilería, genericidad o letra floja.</p>
+<p class=""><strong>Qué significa:</strong> División peligrosa pero rescatable. Puede ser grande o cursi.</p>
+<p class=""><strong>Decisión recomendada:</strong> No grabar sin reescritura concreta de letra y un arreglo más propio.</p>
+<h3 id="beso-ganador">Beso ganador</h3>
+<p class=""><strong>Posiciones:</strong> Carlos la vive como favorita; varios la sienten genérica, Leiva o Por Ti Por Mí menor.</p>
+<p class=""><strong>Qué significa:</strong> División mala para single: apunta a fórmula anterior.</p>
+<p class=""><strong>Decisión recomendada:</strong> Guardar o rehacer profundamente; no usar como carta de etapa.</p>
+<h3 id="el-apartamento">El apartamento</h3>
+<p class=""><strong>Posiciones:</strong> Carlos la ama; Victor/Esteve/Gonzo no la ven clara para Malmö.</p>
+<p class=""><strong>Qué significa:</strong> División de gusto interno, no señal estratégica suficiente.</p>
+<p class=""><strong>Decisión recomendada:</strong> Guardar para futuro.</p>
+<h3 id="voy-a-estar-contigo">Voy a estar contigo</h3>
+<p class=""><strong>Posiciones:</strong> Joanet/Carlos/Gonzo rescatan ganchos; Esteve/Victor/Santi ven etapa pasada.</p>
+<p class=""><strong>Qué significa:</strong> División que pide replantear tono.</p>
+<p class=""><strong>Decisión recomendada:</strong> Mantener pre/uuu, rehacer canción.</p>
+<h3 id="las-cosas-importantes">Las cosas importantes</h3>
+<p class=""><strong>Posiciones:</strong> Muchos la puntúan alto; Victor/Carlos/Esteve dudan de personalidad.</p>
+<p class=""><strong>Qué significa:</strong> Buena canción pero identidad discutida.</p>
+<p class=""><strong>Decisión recomendada:</strong> No single principal salvo transformación o colaboración.</p>
+<h3 id="el-momento-perfecto">El momento perfecto</h3>
+<p class=""><strong>Posiciones:</strong> Peks/Victor/Gonzo ven gancho; Joanet/Esteve/Carlos dudan por cringe/ajeneidad.</p>
+<p class=""><strong>Qué significa:</strong> Interesante pero con riesgo de sonar a universo ajeno.</p>
+<p class=""><strong>Decisión recomendada:</strong> Rehacer estrofas y producción.</p>
+</section>
+<section class="panel" id="6-oportunidades-creativas">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>6. Oportunidades creativas</h2>
+  <h3 id="tipo-de-cancion">Tipo de canción</h3>
+<ul class="clean-list">
+<li>Una canción canalla y física que no pida permiso: Joderse la cabeza como referencia de actitud.</li>
+<li>Una canción rockera, guarra y de estructura menos clásica: Noche en el barro como laboratorio.</li>
+<li>Una canción emocional moderna, no balada heredada: Hay algo más... o El peso... rearmadas.</li>
+</ul>
+<h3 id="letras">Letras</h3>
+<ul class="clean-list">
+<li>Más escenas y menos declaraciones. La gente detecta cuando el mensaje es genérico.</li>
+<li>Escribir desde Barcelona/amistad/juventud sin postal. Aniversari puede abrir esa vía si se concreta.</li>
+<li>Huir de frases demasiado usadas por la propia banda: &#x27;volver a empezar&#x27;, &#x27;siempre voy a estar&#x27;, &#x27;los mismos de siempre&#x27; si no hay giro.</li>
+</ul>
+<h3 id="produccion">Producción</h3>
+<ul class="clean-list">
+<li>Más local de ensayo: guitarras con carácter, batería menos educada, voces menos perfectas si eso da verdad.</li>
+<li>Evitar la sobreproducción adulta. Que el arreglo no limpie demasiado la personalidad.</li>
+<li>Usar sintes y coros como color, no como barniz estándar.</li>
+</ul>
+<h3 id="estructuras">Estructuras</h3>
+<ul class="clean-list">
+<li>Romper la estructura clásica cuando el tema lo pida; Noche en el barro y Joderse la cabeza ganan por ahí.</li>
+<li>No forzar crescendos épicos en todas las emocionales. Algunas necesitan sequedad y detalle.</li>
+</ul>
+<h3 id="colaboraciones">Colaboraciones</h3>
+<ul class="clean-list">
+<li>Las cosas importantes podría funcionar con perfil indie si no encuentra identidad propia.</li>
+<li>Perdido podría tener sentido con una colaboración tipo Conociendo Rusia.</li>
+<li>Italiani solo debería colaborar si la colaboración no borra a Malmö.</li>
+</ul>
+<h3 id="directo">Directo</h3>
+<ul class="clean-list">
+<li>Buscar 2 temas que eleven el set: uno canalla/festivo y uno himno emocional renovado.</li>
+<li>No llenar el EP de temas bonitos de escucha: faltan picos físicos.</li>
+</ul>
+<h3 id="imagen-y-narrativa">Imagen y narrativa</h3>
+<ul class="clean-list">
+<li>La vía Barcelona, amistad, verano raro, paso del tiempo y pertenencia puede ser diferencial si no se vuelve postal.</li>
+<li>Una narrativa de &#x27;hacernos mayores sin perder la pandilla&#x27; parece más propia que una narrativa romántica genérica.</li>
+</ul>
+</section>
+<section class="panel" id="7-riesgos-detectados">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>7. Riesgos detectados</h2>
+  <ul class="clean-list">
+<li>Repetir fórmulas anteriores creyendo que eso es identidad. No todo lo que suena a Malmö de siempre conviene al siguiente paso.</li>
+<li>Hacer canciones correctas pero poco memorables. Hay muchas maquetas con buena melodía, pero pocas con tesis artística.</li>
+<li>Perder identidad de banda por perseguir referencias externas: Leiva, Marlon, Morat, Besmaya, Carolina Durante, Iñigo o Stay Homas aparecen como fantasmas útiles, pero peligrosos.</li>
+<li>Sobreproducir y matar el carácter. Lo que más interesa suele pedir suciedad, ensayo y cuerpo.</li>
+<li>Quedarse corto de riesgo por miedo a que algo divida. Las canciones más interesantes no son las más lisas.</li>
+<li>Priorizar demasiado lo comercial: podría llevar a Las cosas importantes como single principal cuando quizá no define etapa.</li>
+<li>Priorizar demasiado lo interno: podría llevar a rescatar canciones que emocionan a un miembro pero no muestran señal colectiva.</li>
+<li>No escuchar las alertas de letras. En casi todos los temas dudosos, la letra es el punto que revela si hay personalidad o cliché.</li>
+</ul>
+</section>
+<section class="panel" id="8-mapa-de-identidad-de-malmo-040-segun-las-opiniones">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>8. Mapa de identidad de Malmö 040 según las opiniones</h2>
+  <p class="">Malmö funciona mejor cuando no intenta parecer importante, sino cuando convierte algo cotidiano en himno. La emoción más propia no es la tristeza pura: es la mezcla de euforia, nostalgia, amistad, ciudad y pérdida de una etapa. El punto fuerte es cantar cosas grandes desde un lugar cercano.</p>
+<ul class="clean-list">
+<li>Emociones que mejor transmiten: pertenencia, nostalgia luminosa, amistad, vértigo de crecer, deseo de aguantar algo que se está escapando.</li>
+<li>Letras que conectan: concretas, visuales, con imágenes reconocibles y una tesis clara. Cuando una canción puede resumirse en una frase fuerte, gana.</li>
+<li>Melodías que funcionan: estribillos coreables, prebillos que abren, detalles melódicos singulares como la parte italiana de Italiani o el puente de Las cosas importantes.</li>
+<li>Épica que encaja: épica humana, no épica grandilocuente. Mejor un coro de amigos que una producción de estadio vacía.</li>
+<li>Nostalgia que encaja: nostalgia con movimiento, no nostalgia derrotista.</li>
+<li>Lo diferencial: una banda de amigos de Barcelona que puede sonar emocional y popular sin perder una cierta imperfección juvenil. Esa imperfección hay que protegerla.</li>
+</ul>
+</section>
+<section class="panel" id="9-camino-recomendado-para-las-proximas-grabaciones">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>9. Camino recomendado para las próximas grabaciones</h2>
+  <p class=""><strong>Dirección clara:</strong> grabar menos canciones correctas y más canciones con función. El próximo bloque debería demostrar que Malmö sigue sabiendo emocionar, pero que ya no necesita esconderse en fórmulas heredadas.</p>
+<ul class="clean-list">
+<li>Buscar tres familias de canciones: 1) actitud/frescura -Joderse la cabeza, Noche en el barro-, 2) emoción renovada -Hay algo más..., El peso... si se reescribe-, 3) identidad singular -Italiani, Aniversari/Barcelona si se concreta-.</li>
+<li>Referencias internas útiles: Joderse la cabeza por actitud; Noche en el barro por carácter de banda; Italiani por detalle diferencial; Entre la duda... por potencial de hit; Hay algo más... por profundidad.</li>
+<li>Evitar como modelo: Beso ganador si queda como Por Ti Por Mí menor; Cuenta conmigo/Voy a estar contigo si suenan a CEFSS; Platero/Stranger Things si se quedan en Leiva.</li>
+<li>Producción: guitarras con más peso, batería menos pulida, bajos con intención, voces menos domesticadas, coros de pertenencia y sintes solo cuando aporten color concreto.</li>
+<li>Letras: escribir desde escenas, no desde conceptos abstractos. Menos &#x27;siempre voy a estar&#x27; y más detalles que solo pueda decir Malmö.</li>
+<li>Equilibrio: 1 single popular, 1 canción de directo, 1 canción emocional de identidad, 1 rareza/frescura. No hacer cuatro medios tiempos bonitos.</li>
+</ul>
+</section>
+<section class="panel" id="10-decisiones-concretas">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>10. Decisiones concretas</h2>
+  <h3 id="decisiones-urgentes">DECISIONES URGENTES</h3>
+<ul class="clean-list">
+<li>Elegir 4-5 canciones para trabajar en local antes de entrar a grabar: Joderse la cabeza, Noche en el barro, Italiani, Entre la duda y el desastre y una emocional entre Hay algo más... / El peso de lo vivido.</li>
+<li>Decidir si el EP quiere ser más banda y fresco o más emocional/continuista. Mi recomendación: más banda y fresco, con una emocional muy bien elegida.</li>
+<li>Definir para Italiani una tesis de letra antes de producirla. Sin tesis, no grabar.</li>
+<li>Reescribir letras débiles antes de enamorarse de producciones.</li>
+</ul>
+<h3 id="decisiones-creativas">DECISIONES CREATIVAS</h3>
+<ul class="clean-list">
+<li>No aceptar una canción solo porque sea bonita.</li>
+<li>Cada canción debe responder: ¿qué aporta que no tengamos ya?</li>
+<li>Si una maqueta suena a otro artista, hay que cambiar letra, arreglo o tempo hasta que suene a Malmö.</li>
+<li>Trabajar las canciones más prometedoras en ensayo, no solo en ordenador.</li>
+</ul>
+<h3 id="decisiones-estrategicas">DECISIONES ESTRATÉGICAS</h3>
+<ul class="clean-list">
+<li>Single 1 recomendado: Joderse la cabeza o Entre la duda..., según cuál quede más redonda después de reescritura.</li>
+<li>Single diferencial/identidad: Italiani si encuentra letra y producción propia.</li>
+<li>Focus de directo: Noche en el barro.</li>
+<li>Canción para fans/disco: Hay algo más... o El peso... si se actualizan.</li>
+<li>Narrativa: dejar claro que Malmö no está repitiendo la etapa anterior; está entrando en una fase más viva, más banda y más concreta.</li>
+</ul>
+<h3 id="decisiones-a-evitar">DECISIONES A EVITAR</h3>
+<ul class="clean-list">
+<li>No convertir Las cosas importantes en single principal solo porque sea muy buena si sigue sin personalidad diferencial.</li>
+<li>No rescatar Beso ganador como foco si sigue sonando a fórmula anterior.</li>
+<li>No grabar demasiadas canciones que todos califican como &#x27;bonitas&#x27; pero nadie necesita.</li>
+<li>No usar colaboraciones para tapar falta de identidad.</li>
+<li>No confundir nostalgia con lentitud ni emoción con solemnidad.</li>
+</ul>
+</section>
+<section class="panel" id="11-conclusion-final">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>11. Conclusión final</h2>
+  <p class=""><strong>La lectura honesta es esta:</strong> el material tiene canciones buenas, pero todavía no todas justifican una nueva etapa. Malmö 040 no necesita demostrar que sabe escribir melodías bonitas; eso ya está. Lo que necesita ahora es escoger canciones que tengan carácter, función y una razón de existir.</p>
+<p class="">La dirección más clara no está en las canciones más pulidas, sino en las que abren puerta: Joderse la cabeza por actitud, Noche en el barro por sonido de banda, Italiani por singularidad, Entre la duda y el desastre por potencial popular y Hay algo más que no sé de mí por profundidad emocional. Esa combinación puede construir un bloque nuevo y reconocible.</p>
+<p class="">Las canciones flojas no son necesariamente malas: muchas son agradables. Pero ese es justo el problema. Si el filtro es exigente, varias deben quedarse fuera: Loco x ti, Caracol, Los más ilusos, Cuenta conmigo tal como está, La gran ciudad y probablemente Bona nit no deberían ocupar espacio prioritario. Beso ganador y Voy a estar contigo solo deberían sobrevivir si se transforman mucho.</p>
+<p class="">La banda debería entrar a grabar con menos canciones, más convicción y una regla simple: si una canción podría ser de cualquiera, no entra. Si una canción divide porque tiene personalidad, se trabaja. Si divide porque suena a pasado, se guarda.</p>
+</section>
+<section class="panel" id="siguiente-paso-recomendado">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>Siguiente paso recomendado</h2>
+  <p class="">Organizar una sesión de dos días antes de grabar:</p>
+<ul class="clean-list">
+<li>Día 1: ensayo de banda con Joderse la cabeza, Noche en el barro, Italiani, Entre la duda y el desastre y Hay algo más que no sé de mí. Grabar versiones de local, no maquetas bonitas.</li>
+<li>Día 2: reunión A&amp;R con una pregunta por canción: ¿qué aporta al nuevo Malmö? Si no hay respuesta clara, fuera.</li>
+<li>Después: cerrar un shortlist de 4 canciones para grabación y 3 canciones en barbecho. Mi shortlist inicial sería: Joderse la cabeza, Italiani, Entre la duda y el desastre, Noche en el barro. Como quinta opción emocional: Hay algo más que no sé de mí o El peso de lo vivido, pero solo si se reescriben/actualizan.</li>
+</ul>
+</section>
+<section class="panel" id="fuentes-analizadas">
+  <div class="section-kicker">Informe estratégico</div>
+  <h2>Fuentes analizadas</h2>
+  <ul class="clean-list">
+<li>Documento Peks: 25 canciones, nota media 8.1, 7 singles marcados.</li>
+<li>Documento Santi: 25 canciones, nota media 6.9, 6 singles marcados.</li>
+<li>Documento Joanet: 25 canciones, nota media 7.1, 6 singles marcados.</li>
+<li>Documento Gonzo: 25 canciones, nota media 7.1, 1 single marcado.</li>
+<li>Documento Victor: 25 canciones, nota media 6.2, 2 singles marcados.</li>
+<li>Documento Esteve Lombarte: 25 canciones, nota media 6.0, 4 singles marcados.</li>
+<li>Documento Carlos: 25 canciones, nota media 8.0, 11 singles marcados.</li>
+</ul>
+</section></main>
+</div>
+<footer>Informe estratégico interno · Malmö 040 · HTML generado para lectura editorial</footer>
+</body>
+</html>
